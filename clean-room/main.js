@@ -904,6 +904,7 @@ function useSocket(so) {
   if (r.lightOn) {
     bulbClick(); bulbHum(); chime(660); tip(`${r.name}의 불이 켜졌다.`, 1800);
     queueEnding();
+    if (!r.adDone && !allRoomsLit(W.rooms)) { r.adDone = true; setTimeout(() => { if (!ended && !modalOpen && !filmOpen && !document.hidden) window.__storeAd?.(); }, 2500); }   // 방 하나를 마친 뒤
   } else { tone(300, .06, .15, 'sine'); tip('불을 껐다.', 1200); }
 }
 function updateTasks(silent = false) {
@@ -1066,7 +1067,9 @@ function endFilm() {
   const cb = filmEnd; filmEnd = null; cb && cb();
 }
 $('film').addEventListener('click', endFilm);
-$('end').addEventListener('click', () => location.reload());
+// window.__storeAd 는 원스토어 앱 안에서만 있다(스토브·일반 브라우저에서는 광고 없음).
+let endLeaving = false;
+$('end').addEventListener('click', async () => { if (endLeaving) return; endLeaving = true; try { await window.__storeAd?.(); } finally { location.reload(); } });
 
 /* ============ 벌레 AI ============ */
 function updateBugs(dt, now) {

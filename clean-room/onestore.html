@@ -182,7 +182,7 @@ body.tutOn :is(#hint,#tasks,#pulse,#basinBtn){visibility:hidden}
 }
 </style>
 <script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/":"../vendor/jsm/"}}</script>
-<script type="module" src="onestore.js"></script>
+<script type="module" src="onestore.js?v=2"></script>
 <style>
 #c,#touchPads button{touch-action:none}
 /* CPU 로 그리는 기기: 화면 합성도 CPU 가 하므로 흐림·섞기·반복 깜빡임을 끈다 */
@@ -283,7 +283,7 @@ body:has(#touchPads) #tools{max-width:116vw;overflow-x:auto;justify-content:flex
 </div></div>
 
 <script type="module">
-import('./main.js?v=cpu2').catch(error => {
+import('./main.js?v=ad1').catch(error => {
   console.error('게임 초기화 실패', error);
   const panel = document.createElement('div');
   panel.setAttribute('role', 'alert');

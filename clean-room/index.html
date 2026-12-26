@@ -130,6 +130,9 @@
   #setPanel button{margin:6px 6px 0 0;padding:6px 12px;border:1px solid rgba(255,230,180,.4);background:rgba(20,12,6,.7);color:var(--ink);border-radius:999px;font-size:12px;cursor:pointer}
   #setPanel button:hover{border-color:var(--gold);color:var(--gold)}
   #start .go2{margin-left:12px}
+  #askStats{margin:22px auto 0;padding:10px 14px;max-width:440px;border:1px solid rgba(227,179,78,.3);border-radius:12px;color:#c9b99f;font-size:12.5px;line-height:1.7;cursor:default;text-wrap:balance}
+  @media(max-height:560px){#askStats{position:fixed;right:10px;bottom:8px;margin:0;max-width:min(300px,calc(50vw - 80px));padding:6px 10px;font-size:11.5px;line-height:1.45;background:rgba(12,8,5,.96)}#start:has(#goContinue:not([style*="none"])) #askStats{top:8px;bottom:auto}}
+  #askStats button{margin:6px 4px 0;padding:6px 14px;border:1px solid rgba(255,230,180,.4);background:rgba(20,12,6,.7);color:var(--ink);border-radius:999px;font:inherit;cursor:pointer}
   #tasks.off{display:none}
   #mapov{position:fixed;inset:0;z-index:17;display:none;place-items:center;background:rgba(4,3,2,.78);backdrop-filter:blur(3px)}
   #mapov.show{display:grid}
@@ -283,7 +286,7 @@ body:has(#touchPads) #tools{max-width:116vw;overflow-x:auto;justify-content:flex
 </div></div>
 
 <script type="module">
-import('./main.js?v=ctl4').catch(error => {
+import('./main.js?v=ctl5').catch(error => {
   console.error('게임 초기화 실패', error);
   const panel = document.createElement('div');
   panel.setAttribute('role', 'alert');

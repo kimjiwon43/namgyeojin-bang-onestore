@@ -18,7 +18,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { $, params, lerp, clamp, smooth, rr } from './textures.js';
 import { buildWorld, W } from './world.js';
 import { STORY } from './story.js';
-import { stats } from './stats.js?v=2';
+import { stats } from './stats.js?v=3';
 
 /* ============ 렌더러 / 후처리 ============ */
 import {touchControls} from './touch.js?v=2';
@@ -1710,7 +1710,17 @@ if (params.has('lights')) window.__game.setLights(true);
   $('setFull').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); });
   $('setStory')?.addEventListener('click', () => { $('setPanel').classList.remove('show'); playIntro(); });
   { const b = $('setStats'), draw = () => { b.textContent = stats.m.on ? '익명 플레이 통계: 켜짐' : '익명 플레이 통계: 꺼짐'; };
-    if (stats.m.ready) { draw(); b.addEventListener('click', () => { stats.m.choose(!stats.m.on); draw(); }); } else { b.hidden = true; $('setPriv').hidden = true; }
+    if (stats.m.ready) { draw(); b.addEventListener('click', () => { stats.answer(!stats.m.on); $('askStats')?.remove(); draw(); });
+      if (stats.ask) {   // 스토브판: 동의를 먼저 묻는다. 답하지 않아도 게임은 그대로 할 수 있다
+        const [t, yes, no, more] = { ko: ['어려운 곳과 오류를 고치는 데 쓸 익명 플레이 통계를 구글 애널리틱스로 보내도 될까요?', '보내기', '안 보내기', '자세히'],
+          en: ['May we send anonymous play statistics to Google Analytics to fix difficult spots and errors?', 'Send', "Don't send", 'Details'],
+          zh: ['可以向 Google Analytics 发送匿名游戏统计，以改进难点和修复错误吗？', '发送', '不发送', '详情'] }[LANG];
+        const box = document.createElement('div'); box.id = 'askStats'; box.append(t, document.createElement('br'));
+        const add = (label, fn) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = label; x.addEventListener('click', fn); box.append(x); };
+        const reply = v => () => { stats.answer(v); box.remove(); draw(); };
+        add(yes, reply(true)); add(no, reply(false)); add(more, () => window.open('privacy.html', '_blank', 'noopener'));
+        box.addEventListener('click', e => e.stopPropagation()); $('start').firstElementChild.append(box);
+      } } else { b.hidden = true; $('setPriv').hidden = true; }
     $('setPriv').addEventListener('click', () => window.open('privacy.html', '_blank', 'noopener')); }
   $('setNew').addEventListener('click', () => { if (confirm('저장된 진행을 지우고 처음부터 다시 시작할까요?')) { try { localStorage.removeItem(SAVE_KEY); } catch {} location.href = location.pathname + '?noplan'; } });
   addEventListener('keydown', e => { if (e.key === 'Escape') $('setPanel').classList.remove('show'); });

@@ -18,7 +18,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { $, params, lerp, clamp, smooth, rr } from './textures.js';
 import { buildWorld, W } from './world.js';
 import { STORY } from './story.js';
-import { stats } from './stats.js?v=1';
+import { stats } from './stats.js?v=2';
 
 /* ============ 렌더러 / 후처리 ============ */
 import {touchControls} from './touch.js?v=2';

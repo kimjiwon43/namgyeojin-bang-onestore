@@ -1,10 +1,10 @@
 import './metrics.js?v=1';
 // 익명 플레이 지표. 방 하나를 한 판으로 세고, 단계(level)는 몇 번째로 밝히는 방인지다.
-// 스토브와 원스토어 안에서는 스토어에 신고한 수집 항목을 바꾸기 전까지 보내지 않는다.
+// 원스토어는 신고를 고쳐 2026-12-26에 켰다. 스토브는 신고한 수집 항목을 바꾸기 전까지 보내지 않는다.
 const q = new URLSearchParams(location.search);
 const store = /onestore\.html$/.test(location.pathname) ? 'onestore'
   : [document.referrer, ...(location.ancestorOrigins || [])].some(u => /onstove\.com/.test(u)) ? 'stove' : '';
-const STORES_OPEN = [];
+const STORES_OPEN = ['onestore'];
 const test = ['autostart', 'stage', 'solve', 'tour', 'room', 'lights', 'previewIntro', 'demo', 'continue'].some(k => q.has(k));
 const m = createMetrics({ game: 'namgyeojin-bang', key: !store || STORES_OPEN.includes(store) ? 'G-YJ2WB3Q6NX' : '', version: '1', edition: store || undefined, muted: () => test });
 let rooms = null, tut = false;
